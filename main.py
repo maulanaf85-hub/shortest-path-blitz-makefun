@@ -12,8 +12,11 @@ INF_MARK = 0
 
 
 def main():
-    in_dir = "/input"
-    out_dir = "/output"
+    # The harness mounts the case at /input and the answers at /output in a
+    # container; on the process driver those mounts stand in for themselves
+    # in MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR (see the kit's harness).
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     names = os.listdir(in_dir)
     in_path = os.path.join(in_dir, names[0])
     stem = names[0].rsplit(".", 1)[0]
